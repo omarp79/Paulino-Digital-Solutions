@@ -1,0 +1,71 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 3061 >>
+stream
+0.043 0.078 0.141 rg 0 644 612 148 re f
+0.220 0.740 0.970 rg 38 644 5 148 re f
+1.000 1.000 1.000 rg BT /F2 19 Tf 1 0 0 1 60 744 Tm (PAULINO DIGITAL SOLUTIONS) Tj ET
+0.480 0.800 1.000 rg BT /F2 10 Tf 1 0 0 1 60 719 Tm (WEBSITE + COMMENTS SETUP) Tj ET
+0.830 0.870 0.920 rg BT /F1 10 Tf 1 0 0 1 60 691 Tm (Project recap  |  November 11, 2026) Tj ET
+0.145 0.388 0.922 rg BT /F2 9 Tf 1 0 0 1 42 614 Tm (WEBSITE) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 593 Tm (Five responsive pages: Inicio, Servicios, Quienes somos, Comentarios, and Proyectos.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 576 Tm (Spanish is the default language; visitors can switch to English.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 559 Tm (Added inventory tracking and control to the home services section and Services page.) Tj ET
+0.870 0.900 0.940 rg 42 545 528 1 re f
+0.145 0.388 0.922 rg BT /F2 9 Tf 1 0 0 1 42 522 Tm (SUPABASE COMMENTS) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 501 Tm (Comments use the Supabase REST API and are stored in the public.comments table.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 484 Tm (The SQL setup enables row-level security, public reading, and public submissions,) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 467 Tm (with basic name and comment length checks. New comments appear immediately.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 445 Tm (The site uses the project URL and public publishable key from comments-config.js.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 428 Tm (Never place a service_role or secret key in website files.) Tj ET
+0.870 0.900 0.940 rg 42 414 528 1 re f
+0.145 0.388 0.922 rg BT /F2 9 Tf 1 0 0 1 42 391 Tm (MANAGING COMMENTS) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 370 Tm (View or delete individual rows in Supabase Dashboard > Table Editor > comments.) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 353 Tm (To permanently remove all comments, run this in the project SQL Editor:) Tj ET
+0.940 0.960 0.980 rg 42 321 528 23 re f
+0.043 0.078 0.141 rg BT /F3 10 Tf 1 0 0 1 55 329 Tm (delete from public.comments;) Tj ET
+0.350 0.410 0.490 rg BT /F1 9 Tf 1 0 0 1 42 304 Tm (There is no moderation or spam protection yet; add safeguards before a public launch.) Tj ET
+0.870 0.900 0.940 rg 42 289 528 1 re f
+0.145 0.388 0.922 rg BT /F2 9 Tf 1 0 0 1 42 266 Tm (CURRENT STATUS) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 245 Tm (The live Supabase table was confirmed reachable, with one test comment present) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 228 Tm (when checked. The website?s submit flow was tested against a mock API; no test) Tj ET
+0.100 0.160 0.250 rg BT /F1 10 Tf 1 0 0 1 42 211 Tm (comment was submitted to the live database by the assistant.) Tj ET
+0.870 0.900 0.940 rg 42 69 528 1 re f
+0.350 0.410 0.490 rg BT /F1 9 Tf 1 0 0 1 42 49 Tm (Setup guide: COMMENTS-API.md  |  Database script: supabase-comments.sql) Tj ET
+0.350 0.410 0.490 rg BT /F1 8 Tf 1 0 0 1 42 32 Tm (Prepared for Paulino Digital Solutions) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000364 00000 n 
+0000000466 00000 n 
+0000000561 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3674
+%%EOF

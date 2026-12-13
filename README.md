@@ -70,6 +70,7 @@ Edit the English text directly in the HTML files:
 - `portfolio.html`: project examples
 - `comments.html`: comments page
 - `privacy.html`: privacy policy
+- `deployment.html`: GitHub Pages and Porkbun deployment guide
 
 English text translations are maintained in `translations` inside [site.js](site.js). When changing English text that has a Spanish translation, add or update the matching entry in that object.
 

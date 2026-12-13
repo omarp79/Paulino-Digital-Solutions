@@ -125,6 +125,14 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; line-height: 1.15; }
 .policy-list h2 { margin: 34px 0 8px; }
 .policy-list h2:first-child { margin-top: 0; }
 .policy-list p { color: var(--muted); }
+.policy-list h3 { margin: 24px 0 8px; }
+.policy-list ol { color: var(--muted); }
+.policy-list pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; color: #e2e8f0; background: var(--navy); }
+.table-wrap { overflow-x: auto; margin: 12px 0 20px; }
+.table-wrap table { width: 100%; border-collapse: collapse; background: var(--white); }
+.table-wrap th, .table-wrap td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; }
+.table-wrap th { color: var(--ink); background: #eef4fb; }
+.table-wrap td { color: var(--muted); }
 .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }

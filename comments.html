@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1424">
-  <meta name="description" content="Leave a comment or share feedback with Paulino Digital Solutions.">
-  <title>Comments | Paulino Digital Solutions</title>
+  <meta name="description" content="Deja un comentario o comparte tus ideas con Paulino Digital Solutions.">
+  <title>Comentarios | Paulino Digital Solutions</title>
   <link rel="icon" href="logo2.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="comments-config.js" defer></script>
+  <script src="site-config.js" defer></script>
   <script src="site.js" defer></script>
 </head>
 <body>
   <header class="site-header"><div class="header-inner">
-    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img src="logo2.svg" alt="Paulino Digital Solutions"></a>
-    <div class="header-tools"><button class="language-toggle" type="button" aria-label="Cambiar idioma a español">Español</button><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button></div>
+    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img data-site-logo src="logo2.svg" alt="Paulino Digital Solutions"></a>
+    <div class="header-tools"><button class="language-toggle" type="button" aria-label="Change language to English">English</button><button class="menu-toggle" type="button" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="primary-navigation">Menú</button></div>
     <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="comments.html" aria-current="page">Comments</a><a href="portfolio.html">Portfolio</a></nav>
   </div></header>
   <main>
@@ -24,7 +25,8 @@
       <form class="comment-form" id="comment-form">
         <div class="form-field"><label for="comment-name">Name</label><input id="comment-name" name="name" autocomplete="name" maxlength="60" required></div>
         <div class="form-field"><label for="comment-message">Comment</label><textarea id="comment-message" name="comment" maxlength="1000" required></textarea></div>
-        <p class="form-note">Comments are public and appear immediately after submission.</p>
+        <div class="form-field honeypot" aria-hidden="true"><label for="comment-website">Website</label><input id="comment-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="form-note">Comments are public after review and approval.</p>
         <div><button class="button button-primary" type="submit">Add comment</button></div>
         <p class="form-status" id="comment-status" role="status" aria-live="polite"></p>
       </form>
@@ -32,8 +34,8 @@
     </div></section>
   </main>
   <footer class="site-footer"><div class="footer-inner">
-    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img class="footer-brand" src="logo2.svg" alt="Paulino Digital Solutions"></a>
-    <div><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="portfolio.html">Portfolio</a></nav><p class="footer-copy">&copy; <span data-year>2026</span> Paulino Digital Solutions</p></div>
+    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img data-site-logo class="footer-brand" src="logo2.svg" alt="Paulino Digital Solutions"></a>
+    <div><nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="portfolio.html">Portfolio</a><a href="privacy.html">Privacy</a></nav><p class="footer-copy">&copy; <span data-year>2026</span> <span data-brand-name>Paulino Digital Solutions</span></p><p class="footer-contact" data-site-contact></p></div>
   </div></footer>
 </body>
 </html>

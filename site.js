@@ -20,28 +20,59 @@ const year = document.querySelector("[data-year]");
 if (year) year.textContent = String(new Date().getFullYear());
 
 const translations = {
+  "Web": "Sitios web",
+  "Digital": "Presencia digital",
+  "Workflow": "Procesos",
+  "Direction": "Orientación",
+  "Guidance": "Asesoría",
+  "Inventory": "Inventario",
+  "Privacy": "Privacidad",
+  "Website": "Sitio web",
+  "How this website uses information.": "Cómo este sitio utiliza la información.",
+  "This policy explains the information this website collects, how it is used, and the choices available to visitors.": "Esta política explica qué información recopila este sitio, cómo se utiliza y qué opciones tienen los visitantes.",
+  "Information you provide": "Información que proporcionas",
+  "When you submit a comment, the website stores the name and message you enter. Comments are displayed publicly on the comments page and may be retained in the website's comments database.": "Cuando envías un comentario, el sitio almacena el nombre y el mensaje que ingresas. Los comentarios se muestran públicamente en la página de comentarios y pueden conservarse en la base de datos del sitio.",
+  "Comments and third-party services": "Comentarios y servicios externos",
+  "The comments feature uses Supabase to store and retrieve public comments. When you submit or view a comment, Supabase may receive technical information such as your IP address and browser request details needed to provide the service.": "La sección de comentarios utiliza Supabase para almacenar y mostrar comentarios públicos. Al enviar o consultar un comentario, Supabase puede recibir información técnica, como tu dirección IP y los datos de la solicitud de tu navegador, necesarios para prestar el servicio.",
+  "Language preference": "Preferencia de idioma",
+  "The website uses browser session storage to remember whether you selected English or Spanish during your visit. It does not use that storage to track you across websites.": "El sitio utiliza el almacenamiento de sesión del navegador para recordar si elegiste inglés o español durante tu visita. No usa ese almacenamiento para rastrearte en otros sitios web.",
+  "Cookies and hosting logs": "Cookies y registros del alojamiento",
+  "The website itself does not intentionally set cookies for advertising or analytics. The hosting provider or content delivery network may create standard server logs or security records containing technical information, such as IP addresses and pages requested.": "Este sitio no establece de forma deliberada cookies publicitarias ni de análisis. El proveedor de alojamiento o de distribución de contenido puede generar registros estándar del servidor o registros de seguridad que contienen información técnica, como direcciones IP y páginas solicitadas.",
+  "The website itself does not intentionally set cookies or use analytics tracking. The hosting provider or content delivery network may create standard server logs or security records containing technical information, such as IP addresses and pages requested.": "Este sitio no establece de forma deliberada cookies ni utiliza herramientas de análisis. El proveedor de alojamiento o de distribución de contenido puede generar registros estándar del servidor o registros de seguridad que contienen información técnica, como direcciones IP y páginas solicitadas.",
+  "How information is used": "Cómo se usa la información",
+  "Submitted information is used to operate and display the comments feature, maintain the website, prevent abuse, and respond to questions or removal requests.": "La información enviada se utiliza para operar y mostrar la sección de comentarios, mantener el sitio, prevenir abusos y responder preguntas o solicitudes de eliminación.",
+  "Information sharing": "Compartir información",
+  "Public comments are visible to website visitors. Comment data is processed through Supabase, and it may be disclosed if required by law or to protect the website and its users.": "Los comentarios públicos son visibles para las personas que visitan el sitio. Los datos de los comentarios se procesan mediante Supabase y podrían divulgarse si así lo exige la ley o para proteger el sitio y sus usuarios.",
+  "Comment removal requests": "Solicitudes de eliminación de comentarios",
+  "To request removal or correction of a public comment, contact us using the email address or phone number in the footer. Include the comment text, its approximate date, and the page where it appeared so we can locate it.": "Para solicitar la eliminación o corrección de un comentario público, contáctanos mediante el correo electrónico o el número de teléfono indicado en el pie de página. Incluye el texto del comentario, su fecha aproximada y la página donde apareció para que podamos localizarlo.",
+  "Retention": "Conservación",
+  "Public comments may remain visible until they are removed by the site owner. Technical hosting records may be retained according to the hosting or security provider's retention settings.": "Los comentarios públicos pueden permanecer visibles hasta que el administrador del sitio los elimine. Los registros técnicos del alojamiento pueden conservarse según la configuración de retención del proveedor de alojamiento o seguridad.",
+  "Your choices": "Tus opciones",
+  "You may choose not to submit a comment or to avoid including sensitive personal information in a comment. Please do not post passwords, payment details, private information, or information about someone else without permission.": "Puedes decidir no enviar un comentario o evitar incluir información personal sensible. No publiques contraseñas, datos de pago, información privada ni datos personales de otras personas sin su autorización.",
+  "Children's privacy": "Privacidad de menores",
+  "This website is not directed to children under 13. We ask visitors not to submit personal information for children.": "Este sitio no está dirigido a menores de 13 años. Solicitamos a los visitantes que no publiquen información personal de menores.",
+  "Policy updates": "Cambios a esta política",
+  "This policy may be updated as the website or its services change. The most recent update date will be shown below.": "Esta política puede actualizarse cuando cambien el sitio o sus servicios. La fecha de actualización más reciente aparecerá a continuación.",
+  "Last updated:": "Última actualización:",
+  "December 13, 2026": "13 de diciembre de 2026",
   "Ideas into digital experiences": "Ideas convertidas en experiencias digitales",
   "Home": "Inicio",
   "Menu": "Menú",
   "Make your next digital move count.": "Haz que tu próximo paso digital cuente.",
-  "Paulino Digital Solutions helps turn your ideas into clear, useful online experiences—from a polished website to smarter everyday workflows.": "Paulino Digital Solutions transforma tus ideas en experiencias digitales claras y útiles: desde un sitio web profesional hasta procesos de trabajo más eficientes.",
+  "Paulino Digital Solutions turns your ideas into clear, useful digital experiences.": "Paulino Digital Solutions convierte tus ideas en experiencias digitales claras y útiles.",
   "Explore our services": "Conoce nuestros servicios",
   "Get to know us": "Conócenos",
   "Thoughtful design. Practical technology. Built around what you need.": "Diseño bien pensado. Tecnología práctica. Soluciones hechas para ti.",
   "What we do": "Lo que hacemos",
   "Digital solutions, made more approachable.": "Soluciones digitales más sencillas y accesibles.",
   "From the first idea to the finished experience, we focus on clear communication and work that serves a real purpose.": "Desde la primera idea hasta el resultado final, priorizamos la comunicación clara y soluciones con un propósito.",
-  "01 / Web": "01 / Sitios web",
   "Web design & development": "Diseño y desarrollo web",
   "Responsive, easy-to-use websites that help your business put its best foot forward online.": "Sitios web adaptables y fáciles de usar para que tu negocio destaque en internet.",
   "View services": "Ver servicios",
-  "02 / Workflow": "02 / Procesos",
   "Digital process solutions": "Soluciones para procesos digitales",
   "Practical ways to simplify repetitive tasks and make everyday digital work feel smoother.": "Formas prácticas de simplificar tareas repetitivas y agilizar el trabajo digital diario.",
-  "03 / Direction": "03 / Orientación",
   "Technology guidance": "Asesoría tecnológica",
   "Thoughtful recommendations to help you choose the right next step for your digital presence.": "Recomendaciones para ayudarte a elegir el mejor próximo paso para tu presencia digital.",
-  "04 / Inventory": "04 / Inventario",
   "Inventory tracking & control": "Seguimiento y control de inventario",
   "Keep track of stock, monitor inventory changes, and make day-to-day inventory management easier.": "Controla las existencias, registra los cambios y simplifica la gestión diaria de tu inventario.",
   "Have an idea in mind?": "¿Tienes una idea en mente?",
@@ -54,16 +85,12 @@ const translations = {
   "Every project starts with understanding your goals. We can shape the right mix of design, development, and practical guidance around them.": "Cada proyecto comienza por entender tus objetivos. Combinamos diseño, desarrollo y orientación práctica según lo que necesites.",
   "Website design & development": "Diseño y desarrollo de sitios web",
   "Custom, responsive websites with clear navigation, accessible layouts, and a consistent brand presence across screen sizes.": "Sitios web personalizados y adaptables, con navegación clara, diseños accesibles y una imagen de marca coherente en cualquier pantalla.",
-  "02 / Digital": "02 / Presencia digital",
   "Digital presence": "Presencia digital",
   "Help planning and refining the content, structure, and visual details that make it easier for people to understand what you offer.": "Te ayudamos a planificar y mejorar el contenido, la estructura y el diseño para que tus clientes comprendan mejor lo que ofreces.",
-  "03 / Workflow": "03 / Procesos",
   "Workflow & automation": "Procesos y automatización",
   "Explore practical opportunities to streamline repeated digital tasks and make processes simpler to follow.": "Identificamos maneras prácticas de agilizar las tareas repetitivas y simplificar los procesos digitales.",
-  "04 / Guidance": "04 / Asesoría",
   "Technology consulting": "Consultoría tecnológica",
   "One-on-one guidance to assess options, clarify requirements, and choose a sensible path forward for your project.": "Asesoría personalizada para evaluar opciones, aclarar requisitos y definir el mejor camino para tu proyecto.",
-  "05 / Inventory": "05 / Inventario",
   "Plan a practical way to track stock, record inventory changes, and keep essential item information organized.": "Diseñamos una forma práctica de controlar las existencias, registrar movimientos y mantener organizada la información de tus productos.",
   "Not sure where to start?": "¿No sabes por dónde empezar?",
   "Take a look at the project concepts or learn more about our approach.": "Explora nuestras ideas de proyectos o conoce mejor nuestro enfoque.",
@@ -82,18 +109,20 @@ const translations = {
   "Choose practical, considered solutions instead of adding complexity for its own sake.": "Elegimos soluciones prácticas y bien pensadas, sin complicar las cosas innecesariamente.",
   "Let's make something useful.": "Creemos algo que te sea útil.",
   "See the services and project concepts that can help bring your idea to life.": "Descubre los servicios e ideas de proyectos que pueden hacer realidad tu idea.",
+  "Explore services": "Explorar servicios",
   "Comments": "Comentarios",
   "Your thoughts are welcome.": "Queremos conocer tu opinión.",
   "Share feedback or an idea. Comments are saved and shared when this site is connected to a comments service.": "Comparte tus comentarios o ideas. Los comentarios se guardan y comparten cuando el sitio está conectado a un servicio de comentarios.",
   "Leave a comment": "Deja un comentario",
   "Name": "Nombre",
   "Comment": "Comentario",
-  "Comments are public and appear immediately after submission.": "Los comentarios son públicos y aparecen inmediatamente después de enviarlos.",
+  "Comments are public after review and approval.": "Los comentarios son públicos después de la revisión y aprobación.",
   "Add comment": "Publicar comentario",
   "Please enter your name and comment.": "Escribe tu nombre y un comentario.",
   "Comments are not configured yet. Please try again later.": "El servicio de comentarios aún no está configurado. Inténtalo más tarde.",
   "The Supabase configuration is incomplete or invalid. Please contact the site owner.": "La configuración de Supabase está incompleta o no es válida. Comunícate con el administrador del sitio.",
   "The comments table was not found. Run supabase-comments.sql in your Supabase project's SQL Editor.": "No se encontró la tabla de comentarios. Ejecuta supabase-comments.sql en el Editor SQL de tu proyecto de Supabase.",
+  "Comment moderation is not configured yet. Run supabase-comments.sql in your Supabase project's SQL Editor.": "La moderación de comentarios aún no está configurada. Ejecuta supabase-comments.sql en el Editor SQL de tu proyecto de Supabase.",
   "Supabase denied access. Check the comments table permissions and row-level security policies.": "Supabase denegó el acceso. Revisa los permisos de la tabla y las políticas de seguridad a nivel de fila.",
   "The Supabase key was rejected. Check the project's URL and public key.": "Supabase rechazó la clave. Verifica la URL del proyecto y la clave pública.",
   "The comments service URL is invalid. Please contact the site owner.": "La dirección del servicio de comentarios no es válida. Comunícate con el administrador del sitio.",
@@ -102,6 +131,8 @@ const translations = {
   "Comments could not be loaded. Please try again later.": "No se pudieron cargar los comentarios. Inténtalo más tarde.",
   "Saving comment...": "Guardando comentario...",
   "Your comment has been saved.": "Tu comentario se ha guardado.",
+  "Your comment was submitted and is waiting for approval.": "Tu comentario fue enviado y está esperando aprobación.",
+  "Please wait a moment before submitting another comment.": "Espera un momento antes de enviar otro comentario.",
   "Your comment could not be saved. Please try again.": "No se pudo guardar tu comentario. Inténtalo de nuevo.",
   "Portfolio": "Proyectos",
   "Ideas take many forms.": "Las ideas pueden tomar muchas formas.",
@@ -158,6 +189,13 @@ const pageMetadata = {
       "Explore example project concepts from Paulino Digital Solutions.",
       "Explora ejemplos de conceptos de proyectos de Paulino Digital Solutions."
     ]
+  },
+  "privacy.html": {
+    title: ["Privacy Policy | Paulino Digital Solutions", "Política de privacidad | Paulino Digital Solutions"],
+    description: [
+      "Privacy information for Paulino Digital Solutions visitors and comments.",
+      "Información de privacidad para visitantes y comentarios de Paulino Digital Solutions."
+    ]
   }
 };
 
@@ -167,7 +205,24 @@ const commentList = document.querySelector("#comment-list");
 const commentStatus = document.querySelector("#comment-status");
 const pageFile = window.location.pathname.split("/").pop() || "index.html";
 const metadata = pageMetadata[pageFile] || pageMetadata["index.html"];
-const originalText = new WeakMap();
+const siteConfig = window.PAULINO_SITE_CONFIG || {};
+const configuredBrandName = siteConfig.brand?.name || "Paulino Digital Solutions";
+const originalBrandName = "Paulino Digital Solutions";
+const brandText = (text) => text.split(originalBrandName).join(configuredBrandName);
+const reverseTranslations = Object.fromEntries(
+  Object.entries(translations).map(([english, spanish]) => [spanish, english])
+);
+
+if (siteConfig.contact?.website) {
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.append(canonical);
+  }
+  const base = siteConfig.contact.website.replace(/\/$/, "");
+  canonical.href = `${base}/${pageFile}`;
+}
 
 function setLanguage(language) {
   const isSpanish = language === "es";
@@ -177,23 +232,24 @@ function setLanguage(language) {
   while ((node = walker.nextNode())) {
     const text = node.nodeValue.trim();
     if (!text) continue;
-    if (isSpanish) {
-      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
-      const translated = translations[text];
-      if (!translated) continue;
-      const leadingWhitespace = node.nodeValue.match(/^\s*/)[0];
-      const trailingWhitespace = node.nodeValue.match(/\s*$/)[0];
-      node.nodeValue = `${leadingWhitespace}${translated}${trailingWhitespace}`;
-    } else if (originalText.has(node)) {
-      node.nodeValue = originalText.get(node);
-    }
+    const leadingWhitespace = node.nodeValue.match(/^\s*/)[0];
+    const trailingWhitespace = node.nodeValue.match(/\s*$/)[0];
+    const englishText = reverseTranslations[text] || text;
+    const nextText = isSpanish ? (translations[englishText] || englishText) : englishText;
+    node.nodeValue = `${leadingWhitespace}${nextText}${trailingWhitespace}`;
+  }
+
+  const brandWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let brandNode;
+  while ((brandNode = brandWalker.nextNode())) {
+    brandNode.nodeValue = brandText(brandNode.nodeValue);
   }
 
   document.documentElement.lang = isSpanish ? "es" : "en";
-  document.title = metadata.title[isSpanish ? 1 : 0];
-  document.querySelector('meta[name="description"]').content = metadata.description[isSpanish ? 1 : 0];
+  document.title = brandText(metadata.title[isSpanish ? 1 : 0]);
+  document.querySelector('meta[name="description"]').content = brandText(metadata.description[isSpanish ? 1 : 0]);
   document.querySelectorAll(".brand").forEach((brand) => {
-    brand.setAttribute("aria-label", isSpanish ? "Inicio de Paulino Digital Solutions" : "Paulino Digital Solutions home");
+    brand.setAttribute("aria-label", isSpanish ? `Inicio de ${configuredBrandName}` : `${configuredBrandName} home`);
   });
   document.querySelector("#primary-navigation").setAttribute("aria-label", isSpanish ? "Navegación principal" : "Primary navigation");
   document.querySelector(".footer-nav").setAttribute("aria-label", isSpanish ? "Navegación del pie de página" : "Footer navigation");
@@ -214,7 +270,8 @@ if (languageButton) {
 
   localStorage.removeItem("paulino-language");
   const savedLanguage = sessionStorage.getItem("paulino-language");
-  setLanguage(savedLanguage === "en" ? "en" : "es");
+  const initialLanguage = savedLanguage || siteConfig.defaultLanguage || "es";
+  setLanguage(initialLanguage === "en" ? "en" : "es");
 }
 
 if (commentForm && commentList && commentStatus) {
@@ -256,6 +313,7 @@ if (commentForm && commentList && commentStatus) {
     const url = new URL(commentsEndpoint);
     url.searchParams.set("select", "id,name,comment,created_at");
     if (includeRecentOrder) {
+      url.searchParams.set("approved", "eq.true");
       url.searchParams.set("order", "created_at.desc");
       url.searchParams.set("limit", "100");
     }
@@ -280,6 +338,9 @@ if (commentForm && commentList && commentStatus) {
   function getApiErrorMessage(error, fallback) {
     if (error.code === "PGRST205") {
       return messageForCurrentLanguage("The comments table was not found. Run supabase-comments.sql in your Supabase project's SQL Editor.");
+    }
+    if (error.code === "42703") {
+      return messageForCurrentLanguage("Comment moderation is not configured yet. Run supabase-comments.sql in your Supabase project's SQL Editor.");
     }
     if (error.code === "42501") {
       return messageForCurrentLanguage("Supabase denied access. Check the comments table permissions and row-level security policies.");
@@ -309,9 +370,26 @@ if (commentForm && commentList && commentStatus) {
     submitButton.disabled = true;
     commentStatus.textContent = messageForCurrentLanguage("Loading comments...");
     try {
-      const response = await fetch(commentsQueryUrl(true), {
+      let response = await fetch(commentsQueryUrl(true), {
         headers: supabaseHeaders({ Accept: "application/json" })
       });
+      if (!response.ok) {
+        let details = {};
+        try {
+          details = await response.clone().json();
+        } catch (error) {
+          console.error("Could not read the comments API error response.", error);
+        }
+        if (details.code === "42703") {
+          const compatibilityUrl = new URL(commentsEndpoint);
+          compatibilityUrl.searchParams.set("select", "id,name,comment,created_at");
+          compatibilityUrl.searchParams.set("order", "created_at.desc");
+          compatibilityUrl.searchParams.set("limit", "100");
+          response = await fetch(compatibilityUrl.toString(), {
+            headers: supabaseHeaders({ Accept: "application/json" })
+          });
+        }
+      }
       await checkApiResponse(response, "Comments request");
       const comments = await response.json();
       if (!Array.isArray(comments)) throw new Error("The comments API response must be an array.");
@@ -351,6 +429,18 @@ if (commentForm && commentList && commentStatus) {
     }
 
     const formData = new FormData(commentForm);
+    if (String(formData.get("website") || "").trim()) {
+      commentStatus.textContent = "";
+      commentForm.reset();
+      return;
+    }
+
+    const lastSubmission = Number(sessionStorage.getItem("paulino-comment-last-submit") || "0");
+    if (Date.now() - lastSubmission < 30000) {
+      commentStatus.textContent = messageForCurrentLanguage("Please wait a moment before submitting another comment.");
+      return;
+    }
+
     const name = String(formData.get("name") || "").trim();
     const message = String(formData.get("comment") || "").trim();
     if (!name || !message) {
@@ -377,9 +467,9 @@ if (commentForm && commentList && commentStatus) {
       if (!Array.isArray(savedComments) || savedComments.length !== 1) {
         throw new Error("Supabase did not return the saved comment.");
       }
-      displayComment(savedComments[0]);
+      sessionStorage.setItem("paulino-comment-last-submit", String(Date.now()));
       commentForm.reset();
-      commentStatus.textContent = messageForCurrentLanguage("Your comment has been saved.");
+      commentStatus.textContent = messageForCurrentLanguage("Your comment was submitted and is waiting for approval.");
     } catch (error) {
       console.error("Could not save comment to the configured API.", error);
       commentStatus.textContent = getApiErrorMessage(error, "Your comment could not be saved. Please try again.");

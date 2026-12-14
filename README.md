@@ -103,7 +103,7 @@ Never copy or publish a key labeled **Secret**, or put a Supabase `service_role`
 
 Open the direct comments table:
 https://supabase.com/dashboard/project/gzgjogbghwtxlufcceln/editor/17664?schema=public
-
+here you can remove/delete comments
 In Supabase, comments appear in the `comments` table with these columns:
 
 - `name`: comment author's name

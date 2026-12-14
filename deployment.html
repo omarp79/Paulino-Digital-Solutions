@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <meta name="description" content="Guía para publicar el sitio con GitHub Pages y configurar el dominio en Porkbun.">
+  <title>Publicación | Paulino Digital Solutions</title>
+  <link rel="icon" href="logo2.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-config.js" defer></script>
+  <script src="site.js?v=20261213" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img data-site-logo src="logo2.svg" alt="Paulino Digital Solutions"></a>
+    <div class="header-tools"><button class="language-toggle" type="button" aria-label="Change language to English">English</button><button class="menu-toggle" type="button" aria-label="Abrir o cerrar el menú" aria-expanded="false" aria-controls="primary-navigation">Menú</button></div>
+    <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="comments.html">Comments</a><a href="portfolio.html">Portfolio</a>
+    </nav>
+  </div></header>
+  <main>
+    <section class="page-hero"><div class="container page-intro">
+      <p class="eyebrow">Publicación</p>
+      <h1>Publica el sitio con GitHub Pages.</h1>
+      <p>Sigue estos pasos para conectar el repositorio con Porkbun y habilitar HTTPS en el dominio público.</p>
+    </div></section>
+    <section class="content-section"><div class="container">
+      <article class="policy-list">
+        <h2>Antes de comenzar</h2>
+        <p>Confirma que la configuración SQL de Supabase esté completa, que la clave pública sea válida y que los cambios más recientes estén publicados en la rama <strong>Omar</strong>.</p>
+
+        <h2>1. Agrega los registros DNS en Porkbun</h2>
+        <p>Inicia sesión en <a href="https://porkbun.com" target="_blank" rel="noopener">porkbun.com</a>, abre <strong>Administración de dominios</strong>, selecciona <strong>paulinodigitalsolutions.com</strong> y abre <strong>DNS</strong> o <strong>Editar registros DNS</strong>.</p>
+        <h3>Registro WWW</h3>
+        <p>Agrega este registro CNAME:</p>
+        <ol>
+          <li>Inicia sesión en <a href="https://porkbun.com" target="_blank" rel="noopener">Porkbun</a>.</li>
+          <li>Abre <strong>Administración de dominios</strong>.</li>
+          <li>Selecciona <strong>paulinodigitalsolutions.com</strong>.</li>
+          <li>Abre <strong>DNS</strong> o <strong>Editar registros DNS</strong>.</li>
+          <li>Selecciona <strong>Agregar registro</strong>.</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Host</th><th>Respuesta</th><th>TTL</th></tr></thead>
+            <tbody><tr><td>CNAME</td><td><code>www</code></td><td><code>omarp79.github.io</code></td><td>600 o Automático</td></tr></tbody>
+          </table>
+        </div>
+        <p>Haz clic en <strong>Enviar</strong> o <strong>Agregar</strong> para guardar el registro.</p>
+
+        <h3>Registros del dominio principal</h3>
+        <p>Para que el dominio funcione sin <strong>www</strong>, agrega estos registros A:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Host</th><th>Respuesta</th><th>TTL</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td><code>@</code> o vacío</td><td><code>185.199.108.153</code></td><td>600 o Automático</td></tr>
+              <tr><td>A</td><td><code>@</code> o vacío</td><td><code>185.199.109.153</code></td><td>600 o Automático</td></tr>
+              <tr><td>A</td><td><code>@</code> o vacío</td><td><code>185.199.110.153</code></td><td>600 o Automático</td></tr>
+              <tr><td>A</td><td><code>@</code> o vacío</td><td><code>185.199.111.153</code></td><td>600 o Automático</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Porkbun puede identificar el campo Host principal como <strong>Dominio raíz</strong> o permitir que quede vacío.</p>
+
+        <h2>2. Configura GitHub Pages</h2>
+        <ol>
+          <li>Abre el repositorio <strong>omarp79/Paulino-Digital-Solutions</strong> en GitHub.</li>
+          <li>Selecciona <strong>Settings</strong>.</li>
+          <li>Selecciona <strong>Pages</strong>.</li>
+          <li>En <strong>Build and deployment</strong>, selecciona <strong>GitHub Actions</strong>.</li>
+          <li>En <strong>Custom domain</strong>, ingresa <code>www.paulinodigitalsolutions.com</code>.</li>
+          <li>Selecciona <strong>Save</strong>.</li>
+        </ol>
+
+        <h2>3. Habilita la conexión segura</h2>
+        <p>Espera a que GitHub verifique los registros DNS y emita el certificado HTTPS. Cuando esté disponible, habilita <strong>Enforce HTTPS</strong>.</p>
+
+        <h2>4. Verifica el DNS</h2>
+        <p>Abre PowerShell y ejecuta:</p>
+        <pre><code>nslookup www.paulinodigitalsolutions.com</code></pre>
+        <p>Debe resolverse a <code>omarp79.github.io</code> o a una dirección correspondiente de GitHub Pages.</p>
+
+        <h2>Solución de problemas de DNS en GitHub Pages</h2>
+        <p>Si GitHub muestra <code>InvalidDNSError</code> o el mensaje “Domain's DNS record could not be retrieved”, sus servidores de validación no pueden consultar los registros DNS del dominio. Esto suele deberse a los nameservers, registros DNS incorrectos o cambios que aún se están propagando. Si antes aparecía <code>NotServedByPagesError</code>, el estado cambió, pero todavía hay que confirmar que los registros actuales se puedan consultar públicamente.</p>
+
+        <h3>1. Revisa los nameservers en Porkbun</h3>
+        <ol>
+          <li>En Porkbun, abre <strong>Domain Management</strong>.</li>
+          <li>Selecciona <strong>Details</strong> junto a <code>paulinodigitalsolutions.com</code>.</li>
+          <li>Busca la fila <strong>Authoritative Nameservers</strong>.</li>
+          <li>Si usas Porkbun para administrar DNS, confirma que aparezcan los cuatro nameservers predeterminados que Porkbun asigna a tu dominio. Si aparecen vacíos o personalizados, selecciona <strong>Edit</strong> y elige los nameservers predeterminados de Porkbun.</li>
+        </ol>
+        <p>Los nameservers son nombres de host, no direcciones web. Consulta la <a href="https://github.com/orgs/community/discussions/67489" target="_blank" rel="noopener">discusión de GitHub Community sobre este error</a> para obtener contexto adicional.</p>
+
+        <h3>2. Comprueba la propagación pública</h3>
+        <p>Antes de volver a validar en GitHub, consulta los registros con <a href="https://www.whatsmydns.net/" target="_blank" rel="noopener">WhatsMyDNS</a>:</p>
+        <ul>
+          <li>Busca <code>www.paulinodigitalsolutions.com</code> con tipo <code>CNAME</code>. Debe apuntar a <code>omarp79.github.io</code>.</li>
+          <li>Busca <code>paulinodigitalsolutions.com</code> con tipo <code>A</code>. Deben aparecer las cuatro direcciones IP de GitHub Pages indicadas arriba.</li>
+        </ul>
+        <p>Si el dominio se registró o cambió de nameservers recientemente, la publicación en los servidores DNS puede tardar. Espera y vuelve a comprobar los resultados antes de cambiar la configuración de GitHub. Consulta también la <a href="https://github.com/orgs/community/discussions/92761" target="_blank" rel="noopener">discusión de GitHub Community sobre propagación del DNS</a>.</p>
+
+        <h3>3. Vuelve a intentar la validación de GitHub</h3>
+        <p>Haz esto solo después de que las consultas DNS públicas muestren los registros correctos:</p>
+        <p><strong>No quites ni vuelvas a guardar el dominio si GitHub indica que está emitiendo el certificado TLS.</strong> Cambiar el dominio durante ese proceso puede reiniciar la emisión.</p>
+        <ol>
+          <li>En el repositorio de GitHub, abre <strong>Settings</strong> y luego <strong>Pages</strong>.</li>
+          <li>Junto al dominio personalizado, selecciona <strong>Remove</strong> y guarda.</li>
+          <li>Espera entre 60 y 90 segundos.</li>
+          <li>Vuelve a ingresar <code>www.paulinodigitalsolutions.com</code> y guarda.</li>
+        </ol>
+        <p>Si el error continúa, comparte los resultados de WhatsMyDNS para los registros <code>CNAME</code> y <code>A</code>, además de los nameservers que aparecen en los detalles del dominio de Porkbun.</p>
+
+        <h2>If Windows resolves the domain but Chrome cannot open it</h2>
+        <p>If nslookup works in Windows, but Chrome shows ERR_NAME_NOT_RESOLVED, compare with another browser and try these steps:</p>
+        <ol>
+          <li>In Chrome, open <code>chrome://net-internals/#dns</code> and select <strong>Clear host cache</strong>.</li>
+          <li>Open <code>chrome://net-internals/#sockets</code> and select <strong>Close idle sockets</strong> and <strong>Flush socket pools</strong>.</li>
+          <li>If the issue persists, check <strong>Chrome Settings &gt; Privacy and security &gt; Security &gt; Use secure DNS</strong>. Temporarily try another secure DNS provider or turn it off for diagnosis, then restore your preference.</li>
+          <li>Try an Incognito window with <code>Ctrl + Shift + N</code> and also try Microsoft Edge. Incognito helps rule out extensions, but does not necessarily clear the DNS cache.</li>
+        </ol>
+
+        <h2>Check GitHub Pages and the HTTPS certificate</h2>
+        <ol>
+          <li>Test the direct project site URL: <a href="https://omarp79.github.io/Paulino-Digital-Solutions/" target="_blank" rel="noopener"><code>https://omarp79.github.io/Paulino-Digital-Solutions/</code></a>. Do not use <code>https://github.io</code>; that is not this site's URL.</li>
+          <li>You can also run this in Command Prompt: <code>curl -I http://paulinodigitalsolutions.com</code>. A response of <code>200</code> or a redirect to <code>301</code>/<code>302</code> means the server responded. Also test in Edge for comparison.</li>
+          <li>If the direct URL shows a 404, check GitHub <strong>Actions</strong> to confirm deployment completed successfully and that <strong>Settings &gt; Pages</strong> is set to GitHub Actions.</li>
+          <li>If GitHub says the TLS certificate is being provisioned, wait and check again <strong>Settings &gt; Pages</strong>. Do not remove or resave the domain while it is being issued. Enable <strong>Enforce HTTPS</strong> when GitHub makes it available.</li>
+        </ol>
+        <p>If it still does not load, note the exact error, the result of <code>curl</code> and whether the direct GitHub Pages URL works; this helps distinguish a DNS, deployment, or certificate issue.</p>
+
+        <h2>Tiempos de publicación</h2>
+        <p>Los cambios DNS pueden tardar entre varios minutos y 48 horas en propagarse. Después de la verificación, abre <code>https://www.paulinodigitalsolutions.com</code> y prueba todas las páginas, ambos idiomas y el formulario de comentarios.</p>
+      </article>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner">
+    <a class="brand" href="index.html" aria-label="Paulino Digital Solutions home"><img data-site-logo class="footer-brand" src="logo2.svg" alt="Paulino Digital Solutions"></a>
+    <div>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About Us</a><a href="comments.html">Comments</a><a href="portfolio.html">Portfolio</a><a href="privacy.html">Privacy</a><a href="deployment.html" aria-current="page">Deployment</a></nav>
+      <p class="footer-copy">&copy; <span data-year>2026</span> <span data-brand-name>Paulino Digital Solutions</span></p>
+      <p class="footer-contact" data-site-contact></p>
+    </div>
+  </div></footer>
+</body>
+</html>

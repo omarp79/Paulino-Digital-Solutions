@@ -7,10 +7,34 @@ window.PAULINO_SITE_CONFIG = {
     favicon: "logo2.svg"
   },
   contact: {
-    email: "opaulino65@gmail.com",
+    email: "info.paulinods@gmail.com",
     phone: "+1 (401) 332-9813",
-    address: "Cumberland, RI 02964",
-    website: "https://www.paulinodigitalsolutions.com"
+    address: "Cumberland, RI 02964"
+  },
+  navigation: {
+    header: [
+      { href: "index.html", en: "Home", es: "Inicio" },
+      { href: "services.html", en: "Services", es: "Servicios" },
+       { href: "about.html", en: "About Us", es: "Quiénes somos" },
+      { href: "contact.html", en: "Contact", es: "Contacto" },
+      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" }
+    ],
+    footer: [
+      { href: "index.html", en: "Home", es: "Inicio" },
+      { href: "services.html", en: "Services", es: "Servicios" },
+      { href: "about.html", en: "About Us", es: "Quiénes somos" },
+      { href: "contact.html", en: "Contact", es: "Contacto" },
+      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" },
+    ]
+  },
+  uiLabels: {
+    homeAria: { en: "Paulino Digital Solutions home", es: "Inicio de Paulino Digital Solutions" },
+    primaryNavAria: { en: "Primary navigation", es: "Navegación principal" },
+    footerNavAria: { en: "Footer navigation", es: "Navegación del pie de página" },
+    menuButton: { en: "Menu", es: "Menú" },
+    menuAria: { en: "Open or close menu", es: "Abrir o cerrar el menú" },
+    langToggleText: { en: "Español", es: "English" },
+    langToggleAria: { en: "Cambiar idioma a Español", es: "Change language to English" }
   },
   theme: {
     ink: "#122033",
@@ -23,17 +47,76 @@ window.PAULINO_SITE_CONFIG = {
     white: "#fff",
     line: "#e2e8f0"
   },
-  defaultLanguage: "es",
+  defaultLanguage: "en",
   analytics: {
     enabled: false,
     provider: ""
   }
 };
 
-(function applySiteConfig() {
+window.renderSiteChrome = function renderSiteChrome(langOverride) {
   const config = window.PAULINO_SITE_CONFIG;
   if (!config) return;
 
+const lang = langOverride || config.defaultLanguage || "en";
+document.documentElement.lang = lang;
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  const currentYear = new Date().getFullYear();
+
+  // 1. Render Central Header if <header class="site-header"> exists
+  const headerEl = document.querySelector("header.site-header");
+  if (headerEl && config.navigation?.header) {
+    const headerLinks = config.navigation.header
+      .map((item) => {
+        const isCurrent = currentPage === item.href ? ' aria-current="page"' : "";
+        return `<a href="${item.href}"${isCurrent}>${item[lang] || item.en}</a>`;
+      })
+      .join("");
+
+    headerEl.innerHTML = `
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="${config.uiLabels.homeAria[lang]}">
+          <img data-site-logo src="${config.brand.logo}" alt="${config.brand.name}">
+        </a>
+        <div class="header-tools">
+          <button class="language-toggle" type="button" aria-label="${config.uiLabels.langToggleAria[lang]}">
+            ${config.uiLabels.langToggleText[lang]}
+          </button>
+          <button class="menu-toggle" type="button" aria-label="${config.uiLabels.menuAria[lang]}" aria-expanded="false" aria-controls="primary-navigation">
+            ${config.uiLabels.menuButton[lang]}
+          </button>
+        </div>
+        <nav class="site-nav" id="primary-navigation" aria-label="${config.uiLabels.primaryNavAria[lang]}">
+          ${headerLinks}
+        </nav>
+      </div>
+    `;
+  }
+
+  // 2. Render Central Footer if <footer class="site-footer"> exists
+  const footerEl = document.querySelector("footer.site-footer");
+  if (footerEl && config.navigation?.footer) {
+    const footerLinks = config.navigation.footer
+      .map((item) => `<a href="${item.href}">${item[lang] || item.en}</a>`)
+      .join("");
+
+    footerEl.innerHTML = `
+      <div class="footer-inner">
+        <a class="brand" href="index.html" aria-label="${config.uiLabels.homeAria[lang]}">
+          <img data-site-logo class="footer-brand" src="${config.brand.logo}" alt="${config.brand.name}">
+        </a>
+        <div>
+          <nav class="footer-nav" aria-label="${config.uiLabels.footerNavAria[lang]}">
+            ${footerLinks}
+          </nav>
+          <p class="footer-copy">&copy; <span data-year>${currentYear}</span> <span data-brand-name>${config.brand.name}</span></p>
+          <p class="footer-contact" data-site-contact></p>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. Apply Theme Variables, Logos, Brand Names & Contact Info
   const themeVariables = {
     ink: "--ink",
     muted: "--muted",
@@ -82,4 +165,7 @@ window.PAULINO_SITE_CONFIG = {
     }
     container.innerHTML = items.join('<span aria-hidden="true"> · </span>');
   });
-})();
+};
+
+// Run immediately when deferred script executes
+window.renderSiteChrome();

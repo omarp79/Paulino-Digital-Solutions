@@ -87,6 +87,7 @@ const translations = {
   "Custom, responsive websites with clear navigation, accessible layouts, and a consistent brand presence across screen sizes.": "Sitios web personalizados y adaptables, con navegación clara, diseños accesibles y una imagen de marca coherente en cualquier pantalla.",
   "Digital presence": "Presencia digital",
   "Help planning and refining the content, structure, and visual details that make it easier for people to understand what you offer.": "Te ayudamos a planificar y mejorar el contenido, la estructura y el diseño para que tus clientes comprendan mejor lo que ofreces.",
+  "Find repetitive tasks that can be simplified, such as collecting form submissions, sending notifications and reminders, organizing information, and connecting the digital tools your business already uses.": "Identificamos tareas repetitivas que se pueden simplificar, como recopilar formularios, enviar avisos y recordatorios, organizar informaci\u00f3n y conectar las herramientas digitales que ya usa tu negocio.",
   "Workflow & automation": "Procesos y automatización",
   "Explore practical opportunities to streamline repeated digital tasks and make processes simpler to follow.": "Identificamos maneras prácticas de agilizar las tareas repetitivas y simplificar los procesos digitales.",
   "Technology consulting": "Consultoría tecnológica",
@@ -134,7 +135,15 @@ const translations = {
   "Your comment was submitted and is waiting for approval.": "Tu comentario fue enviado y está esperando aprobación.",
   "Please wait a moment before submitting another comment.": "Espera un momento antes de enviar otro comentario.",
   "Your comment could not be saved. Please try again.": "No se pudo guardar tu comentario. Inténtalo de nuevo.",
-  "Portfolio": "Proyectos",
+  "Contact": "Contacto",
+  "Send us a note.": "Envíanos un mensaje.",
+  "Have a question about a website, digital workflow, automation, or custom project? Reach out below and we'll get back to you soon.": "¿Tienes una pregunta sobre un sitio web, flujo de trabajo digital, automatización o proyecto personalizado? Contáctanos y te responderemos pronto.",
+ "Message": "Mensaje",
+ "Your message goes directly to our team and we typically respond within one business day.": "Tu mensaje se envía directamente a nuestro equipo y normalmente respondemos en un día hábil.",
+ "Get in touch": "Ponte en contacto",
+ "Send message": "Enviar mensaje",
+ "Thank you! Your message has been sent.": "¡Gracias! Tu mensaje ha sido enviado.",
+ "Portfolio": "Proyectos",
   "Ideas take many forms.": "Las ideas pueden tomar muchas formas.",
   "A few examples of the kinds of digital challenges we can help tackle. These are project concepts, not completed client work.": "Aquí encontrarás ejemplos de los retos digitales que podemos ayudarte a resolver. Son ideas ilustrativas, no trabajos realizados para clientes.",
   "The examples below are illustrative concepts. They are not client case studies or claims about completed projects.": "Los siguientes ejemplos son conceptos ilustrativos; no son casos de clientes ni proyectos presentados como trabajo realizado.",
@@ -163,35 +172,42 @@ const pageMetadata = {
     ]
   },
   "services.html": {
-    title: ["Services | Paulino Digital Solutions", "Servicios | Paulino Digital Solutions"],
+     title: ["Paulino Digital Solutions | Services", "Paulino Digital Solutions | Servicios"],
     description: [
       "Explore web design, digital process, and technology guidance services from Paulino Digital Solutions.",
       "Conoce los servicios de diseño web, procesos digitales y asesoría tecnológica de Paulino Digital Solutions."
     ]
   },
+    "contact.html": {
+     title: ["Paulino Digital Solutions | Contact", "Paulino Digital Solutions | Contacto"],
+    description: [
+      "Get in touch with Paulino Digital Solutions for web design, digital workflows, and technology consulting.",
+      "Ponte en contacto con Paulino Digital Solutions para diseño web, flujos de trabajo digitales y asesoría tecnológica."
+    ]
+  },
   "about.html": {
-    title: ["About Us | Paulino Digital Solutions", "Quiénes somos | Paulino Digital Solutions"],
+    title: ["Paulino Digital Solutions | About Us", "Paulino Digital Solutions | Quiénes somos"],
     description: [
       "Learn about the values and approach behind Paulino Digital Solutions.",
       "Conoce los valores y el enfoque de Paulino Digital Solutions."
     ]
   },
   "comments.html": {
-    title: ["Comments | Paulino Digital Solutions", "Comentarios | Paulino Digital Solutions"],
+    title: ["Paulino Digital Solutions | Comments", "Paulino Digital Solutions | Comentarios"],
     description: [
       "Leave a comment or share feedback with Paulino Digital Solutions.",
       "Deja un comentario o comparte tus ideas con Paulino Digital Solutions."
     ]
   },
   "portfolio.html": {
-    title: ["Portfolio | Paulino Digital Solutions", "Proyectos | Paulino Digital Solutions"],
+    title: ["Paulino Digital Solutions | Portfolio", "Paulino Digital Solutions | Proyectos"],
     description: [
       "Explore example project concepts from Paulino Digital Solutions.",
       "Explora ejemplos de conceptos de proyectos de Paulino Digital Solutions."
     ]
   },
   "privacy.html": {
-    title: ["Privacy Policy | Paulino Digital Solutions", "Política de privacidad | Paulino Digital Solutions"],
+    title: ["Paulino Digital Solutions | Privacy Policy", "Paulino Digital Solutions | Política de privacidad"],
     description: [
       "Privacy information for Paulino Digital Solutions visitors and comments.",
       "Información de privacidad para visitantes y comentarios de Paulino Digital Solutions."
@@ -270,7 +286,7 @@ if (languageButton) {
 
   localStorage.removeItem("paulino-language");
   const savedLanguage = sessionStorage.getItem("paulino-language");
-  const initialLanguage = savedLanguage || siteConfig.defaultLanguage || "es";
+  const initialLanguage = savedLanguage || siteConfig.defaultLanguage || "en";
   setLanguage(initialLanguage === "en" ? "en" : "es");
 }
 

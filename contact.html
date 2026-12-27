@@ -30,9 +30,6 @@
       <div class="container">
         <h2>Get in touch</h2>
         <form class="comment-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="f4b88d9e-ed67-44bc-81a2-3c3ccf78d9c0">
-          <input type="hidden" name="subject" value="New Contact Form Submission - Paulino Digital Solutions">
-          <input type="hidden" name="from_name" value="Paulino Digital Solutions Website">
 
           <div class="form-field">
             <label for="comment-name">Name</label>
@@ -62,22 +59,29 @@
 
   <footer class="site-footer"></footer>
 
+
   <script>
     const contactForm = document.getElementById('contact-form');
     const statusEl = document.getElementById('comment-status');
     const submitBtn = document.getElementById('contact-submit');
 
     contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault(); // Stops the redirect to api.web3forms.com/submit/success
+      e.preventDefault();
+
+      const cfg = (typeof COMMENTS_CONFIG !== 'undefined' && COMMENTS_CONFIG.contactForm) || {};
+      const formData = new FormData(contactForm);
+      formData.append('access_key', cfg.accessKey || '');
+      formData.append('subject', cfg.subject || 'New Contact Form Submission');
+      formData.append('from_name', cfg.fromName || 'Website Contact Form');
 
       submitBtn.disabled = true;
       statusEl.textContent = 'Sending...';
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
+        const response = await fetch(cfg.endpoint || 'https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Accept': 'application/json' },
-          body: new FormData(contactForm)
+          body: formData
         });
         const result = await response.json();
 

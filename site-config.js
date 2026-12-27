@@ -15,7 +15,7 @@ window.PAULINO_SITE_CONFIG = {
     header: [
       { href: "index.html", en: "Home", es: "Inicio" },
       { href: "services.html", en: "Services", es: "Servicios" },
-       { href: "about.html", en: "About Us", es: "Quiénes somos" },
+      { href: "about.html", en: "About Us", es: "Quiénes somos" },
       { href: "contact.html", en: "Contact", es: "Contacto" },
       { href: "portfolio.html", en: "Portfolio", es: "Proyectos" }
     ],
@@ -24,9 +24,43 @@ window.PAULINO_SITE_CONFIG = {
       { href: "services.html", en: "Services", es: "Servicios" },
       { href: "about.html", en: "About Us", es: "Quiénes somos" },
       { href: "contact.html", en: "Contact", es: "Contacto" },
-      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" },
+      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" }
     ]
   },
+  services: [
+    {
+      tag: { en: "Web", es: "Web" },
+      title: { en: "Web design & development", es: "Diseño y desarrollo web" },
+      description: {
+        en: "Responsive, easy-to-use websites that help your business put its best foot forward online.",
+        es: "Sitios web responsivos y fáciles de usar que ayudan a tu negocio a destacar en línea."
+      }
+    },
+    {
+      tag: { en: "Workflow & AI", es: "Flujos e IA" },
+      title: { en: "Workflow & AI-driven automation", es: "Flujos de trabajo y automatización con IA" },
+      description: {
+        en: "Find repetitive tasks that can be simplified with AI-driven workflows—such as routing form submissions, sending automatic notifications and reminders, organizing information, and connecting the digital tools your business already uses.",
+        es: "Identifica tareas repetitivas que pueden simplificarse con flujos impulsados por IA, como clasificar formularios, enviar notificaciones y recordatorios automáticos, organizar información y conectar las herramientas digitales que tu negocio ya utiliza."
+      }
+    },
+    {
+      tag: { en: "Direction", es: "Dirección" },
+      title: { en: "Technology guidance", es: "Asesoría tecnológica" },
+      description: {
+        en: "Thoughtful recommendations to help you choose the right next step for your digital presence.",
+        es: "Recomendaciones prácticas para ayudarte a elegir el siguiente paso ideal para tu presencia digital."
+      }
+    },
+    {
+      tag: { en: "Inventory", es: "Inventario" },
+      title: { en: "Inventory tracking & control", es: "Seguimiento y control de inventario" },
+      description: {
+        en: "Keep track of stock, monitor inventory changes, and make day-to-day inventory management easier.",
+        es: "Controla tus existencias, supervisa cambios de inventario y simplifica la gestión diaria."
+      }
+    }
+  ],
   uiLabels: {
     homeAria: { en: "Paulino Digital Solutions home", es: "Inicio de Paulino Digital Solutions" },
     primaryNavAria: { en: "Primary navigation", es: "Navegación principal" },
@@ -58,8 +92,8 @@ window.renderSiteChrome = function renderSiteChrome(langOverride) {
   const config = window.PAULINO_SITE_CONFIG;
   if (!config) return;
 
-const lang = langOverride || config.defaultLanguage || "en";
-document.documentElement.lang = lang;
+  const lang = langOverride || config.defaultLanguage || "en";
+  document.documentElement.lang = lang;
   const currentPage = window.location.pathname.split("/").pop() || "index.html";
   const currentYear = new Date().getFullYear();
 
@@ -165,6 +199,28 @@ document.documentElement.lang = lang;
     }
     container.innerHTML = items.join('<span aria-hidden="true"> · </span>');
   });
+
+  // 4. Render Reusable Service Cards into any [data-service-cards] container
+  if (Array.isArray(config.services)) {
+    document.querySelectorAll("[data-service-cards]").forEach((container) => {
+      const limit = Number(container.dataset.serviceCards) || config.services.length;
+      container.innerHTML = config.services
+        .slice(0, limit)
+        .map((item) => {
+          const tag = typeof item.tag === "string" ? item.tag : (item.tag?.[lang] || item.tag?.en || "");
+          const title = typeof item.title === "string" ? item.title : (item.title?.[lang] || item.title?.en || "");
+          const desc = typeof item.description === "string" ? item.description : (item.description?.[lang] || item.description?.en || "");
+          return `
+            <article class="service-card">
+              <span class="card-tag">${tag}</span>
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </article>
+          `;
+        })
+        .join("");
+    });
+  }
 };
 
 // Run immediately when deferred script executes

@@ -167,3 +167,75 @@ The repository includes [deploy-pages.yml](.github/workflows/deploy-pages.yml), 
    - Add the required A records for the apex domain or redirect the apex domain to `www`.
 
 GitHub Pages and Supabase must both finish DNS/configuration checks before the public site is live.
+
+
+
+
+## Configuring Reusable Cards (`services` & `aboutUs`)
+
+Service cards and About Us value cards are data-driven and configured in `site-config.js`. Both support bilingual objects (`{ en, es }`) or plain strings, and are rendered automatically by `site.js`.
+
+### 1. Data Structure (`site-config.js`)
+
+* **`services`**: Renders `.service-card` items (includes `tag`, `title`, and `description`).
+* **`aboutUs`**: Renders `.value-card` items (includes `title` and `description`).
+
+```javascript
+services: [
+  {
+    tag: { en: "Web", es: "Web" },
+    title: { en: "Web design & development", es: "Diseño y desarrollo web" },
+    description: {
+      en: "Responsive, easy-to-use websites.",
+      es: "Sitios web responsivos y fáciles de usar."
+    }
+  }
+],
+aboutUs: [
+  {
+    title: { en: "People first", es: "Las personas primero" },
+    description: {
+      en: "Start with the people who will use the solution.",
+      es: "Comenzar con las personas que usarán la solución."
+    }
+  }
+]
+```
+
+### 2. HTML Placement
+
+Add the matching `data-*` attribute to any grid container. You can optionally pass a number to limit how many cards display (e.g., on the homepage):
+
+
+``` add this to site-config.js
+
+      // 5. Render Reusable About Us Cards into any [data-about-us-cards] container
+  if (Array.isArray(config.aboutUs)) {
+    document.querySelectorAll("[data-about-us-cards]").forEach((container) => {
+      const limit = Number(container.dataset.aboutUsCards) || config.aboutUs.length;
+      container.innerHTML = config.aboutUs
+        .slice(0, limit)
+        .map((item) => {
+          const title = typeof item.title === "string" ? item.title : (item.title?.[lang] || item.title?.en || "");
+          const desc = typeof item.description === "string" ? item.description : (item.description?.[lang] || item.description?.en || "");
+          return `
+            <article class="value-card">
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </article>
+          `;
+        })
+        .join("");
+    });
+  }
+
+  --and add the config to the hmtl pages
+  ```html
+<!-- Render all service cards -->
+<div class="card-grid" data-service-cards></div>
+
+<!-- Render only the first 2 service cards -->
+<div class="card-grid" data-service-cards="2"></div>
+
+<!-- Render all About Us value cards -->
+<div class="card-grid" data-about-us-cards></div>

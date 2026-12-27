@@ -1,102 +1,159 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1424">
-  <meta name="description" content="Get in touch with Paulino Digital Solutions for web design, digital workflows, and technology consulting.">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1424" />
+    <meta
+      name="description"
+      content="Get in touch with Paulino Digital Solutions for web design, digital workflows, and technology consulting."
+    />
 
-  <!-- Keep static title for SEO & social previews; site.js updates document.title on language toggle -->
-  <title>Paulino Digital Solutions | Contact</title>
-  <link rel="icon" href="logo2.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="comments-config.js" defer></script>
-  <script src="site-config.js" defer></script>
-  <script src="site.js" defer></script>
-</head>
-<body>
+    <!-- Keep static title for SEO & social previews; site.js updates document.title on language toggle -->
+    <title>Paulino Digital Solutions | Contact</title>
+    <link rel="icon" href="logo2.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="comments-config.js" defer></script>
+    <script src="site-config.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <!-- Empty container: populated centrally by site-config.js (logo, nav links, and language/menu toggles) -->
+    <header class="site-header"></header>
+    <main>
+      <section class="page-hero">
+        <div class="container page-intro">
+          <p class="eyebrow">Contact</p>
+          <h1>Send us a note.</h1>
+          <p>
+            Have a question about a website, digital workflow, automation, or
+            custom project? Reach out below and we'll get back to you soon.
+          </p>
+        </div>
+      </section>
+      <section class="content-section">
+        <div class="container">
+          <h2>Get in touch</h2>
+          <form
+            class="comment-form"
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <div class="form-field">
+              <label for="comment-name">Name</label>
+              <input
+                id="comment-name"
+                name="name"
+                autocomplete="name"
+                maxlength="60"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="comment-email">Email</label>
+              <input
+                id="comment-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                maxlength="100"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="comment-message">Message</label>
+              <textarea
+                id="comment-message"
+                name="message"
+                maxlength="1000"
+                required
+              ></textarea>
+            </div>
+            <div class="form-field honeypot" aria-hidden="true">
+              <label for="comment-website">Website</label>
+              <input
+                id="comment-website"
+                type="checkbox"
+                name="botcheck"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+            <p class="form-note">
+              Your message goes directly to our team and we typically respond
+              within one business day.
+            </p>
+            <div>
+              <button
+                class="button button-primary"
+                id="contact-submit"
+                type="submit"
+              >
+                Send message
+              </button>
+            </div>
+            <p
+              class="form-status"
+              id="comment-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </div>
+      </section>
+    </main>
 
-  <!-- Empty container: populated centrally by site-config.js (logo, nav links, and language/menu toggles) -->
-  <header class="site-header"></header>
-  <main>
-    <section class="page-hero">
-      <div class="container page-intro">
-        <p class="eyebrow">Contact</p>
-        <h1>Send us a note.</h1>
-        <p>Have a question about a website, digital workflow, automation, or custom project? Reach out below and we'll get back to you soon.</p>
-      </div>
-    </section>
-    <section class="content-section">
-      <div class="container">
-        <h2>Get in touch</h2>
-        <form class="comment-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <footer class="site-footer"></footer>
 
-          <div class="form-field">
-            <label for="comment-name">Name</label>
-            <input id="comment-name" name="name" autocomplete="name" maxlength="60" required>
-          </div>
-          <div class="form-field">
-            <label for="comment-email">Email</label>
-            <input id="comment-email" name="email" type="email" autocomplete="email" maxlength="100" required>
-          </div>
-          <div class="form-field">
-            <label for="comment-message">Message</label>
-            <textarea id="comment-message" name="message" maxlength="1000" required></textarea>
-          </div>
-          <div class="form-field honeypot" aria-hidden="true">
-            <label for="comment-website">Website</label>
-            <input id="comment-website" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
-          </div>
-          <p class="form-note">Your message goes directly to our team and we typically respond within one business day.</p>
-          <div>
-            <button class="button button-primary" id="contact-submit" type="submit">Send message</button>
-          </div>
-          <p class="form-status" id="comment-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
+    <script>
+      const contactForm = document.getElementById("contact-form");
+      const statusEl = document.getElementById("comment-status");
+      const submitBtn = document.getElementById("contact-submit");
 
-  <footer class="site-footer"></footer>
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
+        const cfg =
+          (typeof COMMENTS_CONFIG !== "undefined" &&
+            COMMENTS_CONFIG.contactForm) ||
+          {};
+        const formData = new FormData(contactForm);
+        formData.append("access_key", cfg.accessKey || "");
+        formData.append(
+          "subject",
+          cfg.subject || "New Contact Form Submission",
+        );
+        formData.append("from_name", cfg.fromName || "Website Contact Form");
 
-  <script>
-    const contactForm = document.getElementById('contact-form');
-    const statusEl = document.getElementById('comment-status');
-    const submitBtn = document.getElementById('contact-submit');
+        submitBtn.disabled = true;
+        statusEl.textContent = "Sending...";
 
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
+        try {
+          const response = await fetch(
+            cfg.endpoint || "https://api.web3forms.com/submit",
+            {
+              method: "POST",
+              headers: { Accept: "application/json" },
+              body: formData,
+            },
+          );
+          const result = await response.json();
 
-      const cfg = (typeof COMMENTS_CONFIG !== 'undefined' && COMMENTS_CONFIG.contactForm) || {};
-      const formData = new FormData(contactForm);
-      formData.append('access_key', cfg.accessKey || '');
-      formData.append('subject', cfg.subject || 'New Contact Form Submission');
-      formData.append('from_name', cfg.fromName || 'Website Contact Form');
-
-      submitBtn.disabled = true;
-      statusEl.textContent = 'Sending...';
-
-      try {
-        const response = await fetch(cfg.endpoint || 'https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: formData
-        });
-        const result = await response.json();
-
-        if (result.success) {
-          statusEl.textContent = 'Thank you! Your message has been sent.';
-          contactForm.reset();
-        } else {
-          statusEl.textContent = result.message || 'Something went wrong. Please try again.';
+          if (result.success) {
+            statusEl.textContent = "Thank you! Your message has been sent.";
+            contactForm.reset();
+          } else {
+            statusEl.textContent =
+              result.message || "Something went wrong. Please try again.";
+          }
+        } catch (error) {
+          statusEl.textContent =
+            "Network error. Please check your connection and try again.";
+        } finally {
+          submitBtn.disabled = false;
         }
-      } catch (error) {
-        statusEl.textContent = 'Network error. Please check your connection and try again.';
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
-</body>
+      });
+    </script>
+  </body>
 </html>

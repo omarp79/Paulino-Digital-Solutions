@@ -204,6 +204,11 @@ const translations = {
   "Send message": "Enviar mensaje",
   "Thank you! Your message has been sent.":
     "¡Gracias! Tu mensaje ha sido enviado.",
+  "Sending...": "Enviando...",
+  "Something went wrong. Please try again.":
+    "Algo salió mal. Inténtalo de nuevo.",
+  "Network error. Please check your connection and try again.":
+    "Error de conexión. Comprueba tu conexión e inténtalo de nuevo.",
   Portfolio: "Proyectos",
   "Ideas take many forms.": "Las ideas pueden tomar muchas formas.",
   "A few examples of the kinds of digital challenges we can help tackle. These are project concepts, not completed client work.":
@@ -306,6 +311,7 @@ const pageMetadata = {
 
 const languageButton = document.querySelector(".language-toggle");
 const commentForm = document.querySelector("#comment-form");
+const contactForm = document.querySelector("#contact-form");
 const commentList = document.querySelector("#comment-list");
 const commentStatus = document.querySelector("#comment-status");
 const pageFile = window.location.pathname.split("/").pop() || "index.html";
@@ -409,6 +415,56 @@ if (languageButton) {
   const savedLanguage = sessionStorage.getItem("paulino-language");
   const initialLanguage = savedLanguage || siteConfig.defaultLanguage || "en";
   setLanguage(initialLanguage === "en" ? "en" : "es");
+}
+
+if (contactForm) {
+  const statusElement = contactForm.querySelector("#comment-status");
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const messageForCurrentLanguage = (english) =>
+    document.documentElement.lang === "es" ? translations[english] : english;
+
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const config = window.COMMENTS_CONFIG?.contactForm || {};
+    const formData = new FormData(contactForm);
+    formData.append("access_key", config.accessKey || "");
+    formData.append("subject", config.subject || "New Contact Form Submission");
+    formData.append("from_name", config.fromName || "Website Contact Form");
+
+    submitButton.disabled = true;
+    statusElement.textContent = messageForCurrentLanguage("Sending...");
+
+    try {
+      const response = await fetch(
+        config.endpoint || "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        },
+      );
+      const result = await response.json();
+
+      // Handle the response from the contact form submission
+      if (result.success) {
+        statusElement.textContent = messageForCurrentLanguage(
+          "Thank you! Your message has been sent.",
+        );
+        contactForm.reset();
+      } else {
+        statusElement.textContent =
+          result.message ||
+          messageForCurrentLanguage("Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      statusElement.textContent = messageForCurrentLanguage(
+        "Network error. Please check your connection and try again.",
+      );
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
 }
 
 if (commentForm && commentList && commentStatus) {

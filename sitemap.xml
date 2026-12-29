@@ -25,15 +25,9 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.paulinodigitalsolutions.com/comments.html</loc>
+    <loc>https://www.paulinodigitalsolutions.com/contact.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.paulinodigitalsolutions.com/privacy.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>

@@ -17,14 +17,12 @@ window.PAULINO_SITE_CONFIG = {
       { href: "services.html", en: "Services", es: "Servicios" },
       { href: "about.html", en: "About Us", es: "Quiénes somos" },
       { href: "contact.html", en: "Contact", es: "Contacto" },
-      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" },
     ],
     footer: [
       { href: "index.html", en: "Home", es: "Inicio" },
       { href: "services.html", en: "Services", es: "Servicios" },
       { href: "about.html", en: "About Us", es: "Quiénes somos" },
       { href: "contact.html", en: "Contact", es: "Contacto" },
-      { href: "portfolio.html", en: "Portfolio", es: "Proyectos" },
     ],
   },
   services: [
@@ -90,45 +88,6 @@ window.PAULINO_SITE_CONFIG = {
       },
     },
   ],
-  portfolio: [
-    {
-      art: { en: "LOCAL BUSINESS / WEB", es: "NEGOCIO LOCAL / WEB" },
-      tag: { en: "Concept / Website", es: "Concepto / Sitio Web" },
-      title: {
-        en: "A clearer first impression",
-        es: "Una primera impresión más clara",
-      },
-      description: {
-        en: "A responsive small-business website concept focused on service discovery, accessible content, and easy navigation.",
-        es: "Un concepto de sitio web responsivo para pequeñas empresas enfocado en descubrir servicios, contenido accesible y navegación sencilla.",
-      },
-    },
-    {
-      art: { en: "WORKFLOW / DIGITAL", es: "FLUJOS / DIGITAL" },
-      tag: { en: "Concept / Workflow", es: "Concepto / Flujo de Trabajo" },
-      title: {
-        en: "Smoother everyday tasks",
-        es: "Tareas diarias más fluidas",
-      },
-      description: {
-        en: "A workflow concept that brings common steps together and helps make routine digital processes easier to follow.",
-        es: "Un concepto de flujo de trabajo que reúne pasos comunes y hace que los procesos digitales rutinarios sean más fáciles de seguir.",
-      },
-    },
-    {
-      art: { en: "BRAND / EXPERIENCE", es: "MARCA / EXPERIENCIA" },
-      tag: { en: "Concept / Design", es: "Concepto / Diseño" },
-      title: {
-        en: "A consistent online presence",
-        es: "Una presencia en línea consistente",
-      },
-      description: {
-        en: "A visual direction concept for a cohesive brand experience across a website and supporting digital touchpoints.",
-        es: "Un concepto de dirección visual para una experiencia de marca coherente en un sitio web y sus puntos de contacto digitales.",
-      },
-    },
-  ],
-
   uiLabels: {
     homeAria: {
       en: "Paulino Digital Solutions home",
@@ -336,46 +295,6 @@ window.renderSiteChrome = function renderSiteChrome(langOverride) {
             <article class="value-card">
               <h3>${title}</h3>
               <p>${desc}</p>
-            </article>
-          `;
-            })
-            .join("");
-        });
-    }
-    // 6. Render Reusable Portfolio Cards into any [data-portfolio-cards] container
-    if (Array.isArray(config.portfolio)) {
-      document
-        .querySelectorAll("[data-portfolio-cards]")
-        .forEach((container) => {
-          const limit =
-            Number(container.dataset.portfolioCards) || config.portfolio.length;
-          container.innerHTML = config.portfolio
-            .slice(0, limit)
-            .map((item) => {
-              const art =
-                typeof item.art === "string"
-                  ? item.art
-                  : item.art?.[lang] || item.art?.en || "";
-              const tag =
-                typeof item.tag === "string"
-                  ? item.tag
-                  : item.tag?.[lang] || item.tag?.en || "";
-              const title =
-                typeof item.title === "string"
-                  ? item.title
-                  : item.title?.[lang] || item.title?.en || "";
-              const desc =
-                typeof item.description === "string"
-                  ? item.description
-                  : item.description?.[lang] || item.description?.en || "";
-              return `
-            <article class="card portfolio-card">
-              <div class="portfolio-art" aria-hidden="true">${art}</div>
-              <div class="card-body">
-                <span class="card-tag">${tag}</span>
-                <h3>${title}</h3>
-                <p>${desc}</p>
-              </div>
             </article>
           `;
             })

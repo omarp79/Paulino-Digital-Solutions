@@ -102,7 +102,6 @@ const translations = {
   "Have an idea in mind?": "¿Tienes una idea en mente?",
   "Explore what we do and find a good place to begin.":
     "Conoce nuestro trabajo y encuentra el mejor punto de partida.",
-  "See our portfolio": "Ver proyectos",
   Services: "Servicios",
   "Support for your next digital step.":
     "Impulso para tu próximo paso digital.",
@@ -209,27 +208,6 @@ const translations = {
     "Algo salió mal. Inténtalo de nuevo.",
   "Network error. Please check your connection and try again.":
     "Error de conexión. Comprueba tu conexión e inténtalo de nuevo.",
-  Portfolio: "Proyectos",
-  "Ideas take many forms.": "Las ideas pueden tomar muchas formas.",
-  "A few examples of the kinds of digital challenges we can help tackle. These are project concepts, not completed client work.":
-    "Aquí encontrarás ejemplos de los retos digitales que podemos ayudarte a resolver. Son ideas ilustrativas, no trabajos realizados para clientes.",
-  "The examples below are illustrative concepts. They are not client case studies or claims about completed projects.":
-    "Los siguientes ejemplos son conceptos ilustrativos; no son casos de clientes ni proyectos presentados como trabajo realizado.",
-  "LOCAL BUSINESS / WEB": "NEGOCIO LOCAL / WEB",
-  "Concept / Website": "Concepto / Sitio web",
-  "A clearer first impression": "Una primera impresión más clara",
-  "A responsive small-business website concept focused on service discovery, accessible content, and easy navigation.":
-    "Concepto de sitio web adaptable para una pequeña empresa, con servicios fáciles de encontrar, contenido accesible y navegación sencilla.",
-  "WORKFLOW / DIGITAL": "PROCESOS / DIGITAL",
-  "Concept / Workflow": "Concepto / Procesos",
-  "Smoother everyday tasks": "Tareas diarias más sencillas",
-  "A workflow concept that brings common steps together and helps make routine digital processes easier to follow.":
-    "Concepto de flujo de trabajo que reúne pasos habituales y facilita el seguimiento de procesos digitales cotidianos.",
-  "BRAND / EXPERIENCE": "MARCA / EXPERIENCIA",
-  "Concept / Design": "Concepto / Diseño",
-  "A consistent online presence": "Una presencia digital coherente",
-  "A visual direction concept for a cohesive brand experience across a website and supporting digital touchpoints.":
-    "Concepto visual para crear una experiencia de marca coherente en un sitio web y otros canales digitales.",
   "Every project starts with a conversation.":
     "Cada proyecto comienza con una conversación.",
   "Find out more about our services and approach.":
@@ -285,16 +263,6 @@ const pageMetadata = {
     description: [
       "Leave a comment or share feedback with Paulino Digital Solutions.",
       "Deja un comentario o comparte tus ideas con Paulino Digital Solutions.",
-    ],
-  },
-  "portfolio.html": {
-    title: [
-      "Paulino Digital Solutions | Portfolio",
-      "Paulino Digital Solutions | Proyectos",
-    ],
-    description: [
-      "Explore example project concepts from Paulino Digital Solutions.",
-      "Explora ejemplos de conceptos de proyectos de Paulino Digital Solutions.",
     ],
   },
   "privacy.html": {

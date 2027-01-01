@@ -67,7 +67,6 @@ Edit the English text directly in the HTML files:
 - `index.html`: homepage
 - `services.html`: services
 - `about.html`: company information
-- `portfolio.html`: project examples
 - `comments.html`: comments page
 - `privacy.html`: privacy policy
 
